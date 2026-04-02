@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="project1.css">
+  <title>Awesome Portfolio Website - Project</title>
+</head>
+<body>
+ <!-- NAVBAR -->
+  <nav>
+
+    <div class="right">
+      <a href="http://github.com/Jeeeeeypi" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-github"></i>
+        <span>Github</span>
+      </a>
+      
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-linkedin"></i>
+        <span>Linkedin</span>
+      </a>
+   
+    </div>
+  </nav>
+
+  <main>
+    <section class="project-detail">
+      <h2>Kalbi</h2>
+      <img src="images/Luna's-thumbnail.png" alt="Project 1 Image">
+      <div class="project-description">
+        <p>Luna’s Secret is a self-initiated web design project created using the Duda Builder platform. The website is designed to showcase a modern, elegant, and visually appealing layout that reflects the brand’s aesthetic and identity. It demonstrates the use of Duda’s drag-and-drop builder to create a fully responsive and user-friendly website without extensive coding. This project highlights skills in web design, layout structuring, and visual storytelling to build an engaging online presence.</p>
+        <p>Technologies used: Duda Builder</p>
+
+        <h3>Gallery</h3>
+            <div class="slider">
+              <div class="slides">
+                <img src="images/Luna's-thumbnail1.png" alt="Luna's Website Screenshot 1">
+                <img src="images/Luna's-thumbnail2.png" alt="Luna's Website Screenshot 2">
+                <img src="images/Luna's-thumbnail3.png" alt="Luna's Website Screenshot 3">
+                <img src="images/Luna's-thumbnail4.png" alt="Luna's Website Screenshot 4">
+              </div>
+
+              <button class="prev">&#10094;</button>
+              <button class="next">&#10095;</button>
+            </div>
+
+        <h3>Project Features:</h3>
+        <ul>
+          <li>Responsive design</li>
+          <li>Interactive UI with smooth animations</li>
+        </ul>
+      </div>
+      <a href="index.html" class="back-btn">Back to Projects</a>
+    </section>
+  </main>
+  <script>
+  let index = 0;
+  const slides = document.querySelector(".slides");
+  const totalSlides = document.querySelectorAll(".slides img").length;
+
+  document.querySelector(".next").addEventListener("click", () => {
+    index++;
+    if (index >= totalSlides) index = 0;
+    updateSlider();
+  });
+
+  document.querySelector(".prev").addEventListener("click", () => {
+    index--;
+    if (index < 0) index = totalSlides - 1;
+    updateSlider();
+  });
+
+  function updateSlider() {
+    slides.style.transform = `translateX(-${index * 100}%)`;
+  }
+</script>
+</body>
+</html>

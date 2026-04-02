@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="project1.css">
+  <title>Awesome Portfolio Website - Project</title>
+</head>
+<body>
+ <!-- NAVBAR -->
+  <nav>
+
+    <div class="right">
+      <a href="http://github.com/Jeeeeeypi" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-github"></i>
+        <span>Github</span>
+      </a>
+      
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-linkedin"></i>
+        <span>Linkedin</span>
+      </a>
+   
+    </div>
+  </nav>
+
+  <main>
+    <section class="project-detail">
+      <h2>Earist Student Handbook 2021</h2>
+      <img src="images/thesis-thumbnail.png" alt="Project 1 Image">
+      <div class="project-description">
+        <p>EARIST Student Handbook is a thesis project that transforms the traditional student handbook into a mobile application, developed to improve accessibility and convenience for students. The app presents essential school guidelines, policies, and information through a modern, user-friendly, and mobile-responsive interface. This project demonstrates the use of mobile development concepts to create a more efficient and engaging digital solution for students.</p>
+        <p>Technologies used: HTML,CSS, JavaScript</p>
+
+        <h3>Gallery</h3>
+            <div class="slider">
+              <div class="slides">
+                <img src="images/thesis-thumbnail1.png" alt="Thesis Project Screenshot 1">
+                <img src="images/thesis-thumbnail2.png" alt="Thesis Project Screenshot 2">
+                <img src="images/thesis-thumbnail3.png" alt="Thesis Project Screenshot 3">
+                <img src="images/thesis-thumbnail4.png" alt="Thesis Project Screenshot 4">
+                <img src="images/thesis-thumbnail5.png" alt="Thesis Project Screenshot 4">
+              </div>
+
+              <button class="prev">&#10094;</button>
+              <button class="next">&#10095;</button>
+            </div>
+
+        <h3>Project Features:</h3>
+        <ul>
+          <li>Responsive design</li>
+          <li>Interactive UI with smooth animations</li>
+        </ul>
+      </div>
+      <a href="index.html" class="back-btn">Back to Projects</a>
+    </section>
+  </main>
+  <script>
+  let index = 0;
+  const slides = document.querySelector(".slides");
+  const totalSlides = document.querySelectorAll(".slides img").length;
+
+  document.querySelector(".next").addEventListener("click", () => {
+    index++;
+    if (index >= totalSlides) index = 0;
+    updateSlider();
+  });
+
+  document.querySelector(".prev").addEventListener("click", () => {
+    index--;
+    if (index < 0) index = totalSlides - 1;
+    updateSlider();
+  });
+
+  function updateSlider() {
+    slides.style.transform = `translateX(-${index * 100}%)`;
+  }
+</script>
+</body>
+</html>
